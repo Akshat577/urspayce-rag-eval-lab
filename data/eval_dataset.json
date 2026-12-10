@@ -1,0 +1,261 @@
+[
+  {
+    "case_id": "Q01",
+    "category": "single_hop",
+    "question": "What is the clock skew tolerance for SAML 2.0 assertions and what error code is returned if it is exceeded?",
+    "expected_doc_ids": ["01_auth_sso_saml", "10_api_error_codes"],
+    "evidence_substrings": ["120 seconds", "ERR_AUTH_4018"],
+    "reference_answer": "SAML 2.0 clock skew tolerance is 120 seconds; assertions outside that window fail with ERR_AUTH_4018.",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q02",
+    "category": "single_hop",
+    "question": "How long do Meridian JWT access tokens last and what happens if a rotated refresh token is reused?",
+    "expected_doc_ids": ["03_session_tokens_jwt"],
+    "evidence_substrings": ["15 minutes", "ERR_AUTH_4092", "revokes the entire token family"],
+    "reference_answer": "Access tokens have a 15-minute TTL. Reusing a rotated refresh token returns HTTP 409 (ERR_AUTH_4092) and revokes the entire session token family.",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q03",
+    "category": "single_hop",
+    "question": "How many attempts and over what total duration does Meridian retry failed SIEM audit log deliveries?",
+    "expected_doc_ids": ["05_audit_log_streaming"],
+    "evidence_substrings": ["6 attempts", "4 hours"],
+    "reference_answer": "Failed SIEM audit log deliveries are retried with exponential backoff for up to 6 attempts over 4 hours.",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q04",
+    "category": "single_hop",
+    "question": "What is the bulk operation limit per SCIM request, and how are conflicting IdP role groups resolved?",
+    "expected_doc_ids": ["06_scim_provisioning"],
+    "evidence_substrings": ["100 operations per request", "highest-privilege precedence"],
+    "reference_answer": "SCIM /Bulk requests are capped at 100 operations. Conflicting mapped roles follow highest-privilege precedence (Owner > Admin > Editor > Viewer), except BillingManager which is assigned independently.",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q05",
+    "category": "single_hop",
+    "question": "When is the GraphQL beta endpoint permanently shut down and what response header warns callers beforehand?",
+    "expected_doc_ids": ["12_graphql_deprecation"],
+    "evidence_substrings": ["September 30, 2026", "X-Meridian-Deprecation-Warn"],
+    "reference_answer": "The GraphQL beta endpoint shuts down on September 30, 2026; responses emit the X-Meridian-Deprecation-Warn: sunset=2026-09-30 header.",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q06",
+    "category": "single_hop",
+    "question": "What are Meridian's RPO and Enterprise RTO targets for disaster recovery?",
+    "expected_doc_ids": ["17_backup_and_dr"],
+    "evidence_substrings": ["15 minutes", "2 hours"],
+    "reference_answer": "RPO is 15 minutes across all paid tiers via continuous WAL archiving, and Enterprise RTO is 2 hours.",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q07",
+    "category": "single_hop",
+    "question": "What caused incident INC-2025-114 and how long did stale RBAC permissions persist?",
+    "expected_doc_ids": ["19_postmortem_2025_11_cache"],
+    "evidence_substrings": ["cluster-node-timeout", "2000ms", "38 minutes"],
+    "reference_answer": "INC-2025-114 was caused by a Redis split-brain during an AZ brownout due to cluster-node-timeout being set to 2000ms instead of 5000ms, serving stale RBAC entries for 38 minutes.",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q08",
+    "category": "single_hop",
+    "question": "What CLI command and overlap duration are used to rotate JWT and webhook signing keys without downtime?",
+    "expected_doc_ids": ["21_runbook_key_rotation"],
+    "evidence_substrings": ["meridian-cli keys rotate --overlap 72h", "72-hour overlap window"],
+    "reference_answer": "Run `meridian-cli keys rotate --overlap 72h`, which provides a 72-hour dual-key overlap window.",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q09",
+    "category": "single_hop",
+    "question": "How quickly are cached data encryption keys purged if an Enterprise customer revokes their AWS KMS grant?",
+    "expected_doc_ids": ["23_security_encryption_kms"],
+    "evidence_substrings": ["5 minutes"],
+    "reference_answer": "Active cached DEKs are purged across all compute nodes within 5 minutes of IAM grant revocation.",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q10",
+    "category": "single_hop",
+    "question": "When are standard maintenance windows scheduled and how much advance notice is given for emergency patches?",
+    "expected_doc_ids": ["24_maintenance_windows"],
+    "evidence_substrings": ["02:00", "04:00 UTC", "2-hour advance notice"],
+    "reference_answer": "Standard maintenance runs Sundays 02:00-04:00 UTC (7 days notice); emergency security patches carry at least a 2-hour advance notice.",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q11",
+    "category": "lexical_synonym",
+    "question": "What is the seat deprovisioning grace period before a departing employee's private drafts are permanently wiped?",
+    "expected_doc_ids": ["04_member_offboarding_retention"],
+    "evidence_substrings": ["30-day soft-delete retention window"],
+    "reference_answer": "Removed accounts enter a 30-day soft-delete retention window during which private drafts remain recoverable without consuming a paid seat before permanent purge.",
+    "is_unanswerable": false,
+    "notes": "Lexical gap: query asks 'seat deprovisioning grace period', doc uses 'member offboarding retention window'."
+  },
+  {
+    "case_id": "Q12",
+    "category": "lexical_synonym",
+    "question": "How does Meridian quarantine sluggish customer webhook receivers so they don't stall other tenants?",
+    "expected_doc_ids": ["20_postmortem_2026_02_webhooks"],
+    "evidence_substrings": ["tier-slow", "2.5s"],
+    "reference_answer": "Endpoints averaging >2.5s latency over 20 requests are isolated into a dedicated `tier-slow` worker queue.",
+    "is_unanswerable": false,
+    "notes": "Lexical gap: 'quarantine sluggish receivers' vs 'tenant isolation / tier-slow'."
+  },
+  {
+    "case_id": "Q13",
+    "category": "lexical_synonym",
+    "question": "Does the AI assistant store customer prompts on upstream foundation model servers for Enterprise accounts?",
+    "expected_doc_ids": ["18_ai_copilot_quotas"],
+    "evidence_substrings": ["zero-data-retention"],
+    "reference_answer": "No; Enterprise workspaces receive a zero-data-retention (ZDR) inference guarantee so upstream providers retain zero prompt logs.",
+    "is_unanswerable": false,
+    "notes": "Lexical gap: 'AI assistant store prompts' vs 'AI Copilot / zero-data-retention'."
+  },
+  {
+    "case_id": "Q14",
+    "category": "lexical_synonym",
+    "question": "What happens to an emergency fallback login if a company's identity provider goes down?",
+    "expected_doc_ids": ["01_auth_sso_saml"],
+    "evidence_substrings": ["Break-Glass Owner", "auth.breakglass.used"],
+    "reference_answer": "Each workspace keeps one Break-Glass Owner account bypassing SAML via MFA + hardware key, logging an `auth.breakglass.used` SIEM event.",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q15",
+    "category": "exact_identifier",
+    "question": "What triggers ERR_WS_4291 and what is the exact concurrency limit behind it?",
+    "expected_doc_ids": ["10_api_error_codes", "22_runbook_tenant_export"],
+    "evidence_substrings": ["ERR_WS_4291", "3 concurrent export jobs"],
+    "reference_answer": "ERR_WS_4291 (HTTP 429) triggers when a workspace exceeds the limit of 3 concurrent export jobs via POST /v3/exports.",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q16",
+    "category": "exact_identifier",
+    "question": "How long is the X-Meridian-Idempotency-Key header guaranteed unique on webhook retries?",
+    "expected_doc_ids": ["09_webhook_delivery_spec"],
+    "evidence_substrings": ["X-Meridian-Idempotency-Key", "24 hours"],
+    "reference_answer": "X-Meridian-Idempotency-Key remains stable across retries and is guaranteed unique for at least 24 hours.",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q17",
+    "category": "exact_identifier",
+    "question": "In the v3 Python SDK, what replaces meridian.connect() and what pagination field replaces offset?",
+    "expected_doc_ids": ["11_sdk_migration_v2_to_v3"],
+    "evidence_substrings": ["MeridianClient.from_env()", "next_cursor"],
+    "reference_answer": "MeridianClient.from_env() replaces meridian.connect(), and keyset pagination uses next_cursor instead of offset.",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q18",
+    "category": "temporal_supersession",
+    "question": "What are the current v3.0 REST API rate limits per minute for Pro and Enterprise workspaces?",
+    "expected_doc_ids": ["08_release_notes_v3"],
+    "evidence_substrings": ["120 requests per minute", "600 requests per minute"],
+    "reference_answer": "Under v3.0 (superseding v2.1), Pro is 120 req/min and Enterprise is 600 req/min.",
+    "is_unanswerable": false,
+    "notes": "Trap: 07_api_rate_limits_v2 lists 60 and 300 req/min."
+  },
+  {
+    "case_id": "Q19",
+    "category": "temporal_supersession",
+    "question": "Is the X-Legacy-Workspace-Id HTTP header still supported in Meridian v3.0?",
+    "expected_doc_ids": ["08_release_notes_v3"],
+    "evidence_substrings": ["X-Legacy-Workspace-Id", "removed in v3.0"],
+    "reference_answer": "No; X-Legacy-Workspace-Id was removed in v3.0 and replaced by passing workspace_id in the /v3/workspaces/{workspace_id}/... URL path.",
+    "is_unanswerable": false,
+    "notes": "Trap: 07_api_rate_limits_v2 mentions it was required in v2.1."
+  },
+  {
+    "case_id": "Q20",
+    "category": "chunk_boundary_exception",
+    "question": "Can External Guest Collaborators export CSV reports under any circumstances?",
+    "expected_doc_ids": ["02_rbac_permissions"],
+    "evidence_substrings": ["workspace.export_guest_override", "Enterprise only"],
+    "reference_answer": "By default Guests cannot export bulk CSVs, but they can export folder-level CSV reports if an Owner enables `workspace.export_guest_override` (Enterprise only).",
+    "is_unanswerable": false,
+    "notes": "Small fixed chunks can split the general prohibition from the Enterprise exception."
+  },
+  {
+    "case_id": "Q21",
+    "category": "chunk_boundary_exception",
+    "question": "What happens to a webhook endpoint after repeated delivery failures, and what counts as a failure?",
+    "expected_doc_ids": ["09_webhook_delivery_spec"],
+    "evidence_substrings": ["5 seconds", "50 consecutive failures", "circuit breaker"],
+    "reference_answer": "Responses slower than 5 seconds or non-2xx status codes count as failures; 50 consecutive failures trip the circuit breaker and pause dispatch.",
+    "is_unanswerable": false,
+    "notes": "Timeout/status rule is in section 1 while circuit breaker threshold is in section 2."
+  },
+  {
+    "case_id": "Q22",
+    "category": "multi_hop",
+    "question": "A Pro workspace uses 275 GB of storage in a month. What is its base storage quota and how much will the storage overage cost?",
+    "expected_doc_ids": ["13_pricing_tiers", "14_billing_overages"],
+    "evidence_substrings": ["250 GB", "10 GB blocks", "$0.18"],
+    "reference_answer": "Pro includes 250 GB base storage (13_pricing_tiers). Using 275 GB is a 25 GB overage, billed in 10 GB blocks rounded up to 30 GB (3 blocks × 10 GB × $0.18 = $5.40/month) (14_billing_overages).",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q23",
+    "category": "multi_hop",
+    "question": "If an Enterprise workspace hosted in Frankfurt (eu-central-1) exceeds its 2 TB base storage by 10% for 5 days, will it incur overage charges?",
+    "expected_doc_ids": ["13_pricing_tiers", "14_billing_overages", "16_data_residency_gdpr"],
+    "evidence_substrings": ["2 TB", "eu-central-1", "15%", "7 days"],
+    "reference_answer": "No; Enterprise has 2 TB base storage and EU-Central (eu-central-1) Enterprise tenants receive an automatic overage shield up to 15% for 7 days before overage charges apply.",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q24",
+    "category": "multi_hop",
+    "question": "If a Pro workspace experiences 20 minutes of downtime during a Sunday 02:30 UTC scheduled maintenance window, is it eligible for a 10% SLA credit?",
+    "expected_doc_ids": ["15_sla_uptime_credits", "24_maintenance_windows"],
+    "evidence_substrings": ["99.9%", "02:00", "does not count toward monthly SLA"],
+    "reference_answer": "No; planned maintenance within announced Sunday 02:00-04:00 UTC windows does not count toward monthly SLA downtime credit calculations.",
+    "is_unanswerable": false
+  },
+  {
+    "case_id": "Q25",
+    "category": "unanswerable",
+    "question": "What is Meridian's uptime SLA credit percentage for FedRAMP High government workspaces?",
+    "expected_doc_ids": [],
+    "evidence_substrings": [],
+    "reference_answer": "Insufficient information in the provided documents (FedRAMP High is not covered in the SLA documentation).",
+    "is_unanswerable": true
+  },
+  {
+    "case_id": "Q26",
+    "category": "unanswerable",
+    "question": "Does Meridian offer a native desktop client for Linux ARM64 and what is its minimum glibc version?",
+    "expected_doc_ids": [],
+    "evidence_substrings": [],
+    "reference_answer": "Insufficient information in the provided documents.",
+    "is_unanswerable": true
+  },
+  {
+    "case_id": "Q27",
+    "category": "unanswerable",
+    "question": "What is the exact annual discount percentage if a Pro customer prepays for a 3-year contract?",
+    "expected_doc_ids": [],
+    "evidence_substrings": [],
+    "reference_answer": "Insufficient information in the provided documents (pricing doc mentions annual billing exists but specifies no multi-year discount percentage).",
+    "is_unanswerable": true
+  },
+  {
+    "case_id": "Q28",
+    "category": "unanswerable",
+    "question": "Which Kubernetes ingress controller version does Meridian run in production for ap-southeast-1?",
+    "expected_doc_ids": [],
+    "evidence_substrings": [],
+    "reference_answer": "Insufficient information in the provided documents.",
+    "is_unanswerable": true
+  }
+]
